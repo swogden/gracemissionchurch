@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace Mission Church</title>
+    <!-- Favicon (using uploaded logo) --><link rel="icon" type="image/png" href="uploaded:favicon.PNG-88ba7d89-3861-407c-8c21-5b63a8507f28">
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind to use the Inter font --><style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom style to ensure the iframe is correctly sized */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Custom styling for the Facebook embed container to ensure responsiveness */
+        .facebook-embed-container {
+            max-width: 500px; /* Max width for the plugin content */
+            width: 100%; /* Ensure it takes full width up to max */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#4A3B2F', /* Dark Brown from logo */
+                        'primary-light': '#8C7767', /* Lighter brown/grey for contrast */
+                        'accent-green': '#5A7D3C', /* Green from logo */
+                        'background-cream': '#F9F7F1', /* Creamy background from logo */
+                        'text-default': '#333333', /* A dark grey for general text */
+                        'text-light': '#666666', /* Lighter grey for secondary text */
+                    },
+                }
+            }
+        }
+
+        // JavaScript for handling navigation and mock modal
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Mock Modal/Message Box (Replaces alert/confirm)
+            window.showMessage = (title, message) => {
+                const modal = document.getElementById('message-modal');
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-message').textContent = message;
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.add('hidden'), 3000); // Auto-hide after 3 seconds
+            }
+
+            // Function to handle playing the sermon video (simulated)
+            window.playSermon = (title, videoId) => {
+                const liveStreamPlayer = document.getElementById('live-stream-player');
+                // Replace the default video with the archived video
+                liveStreamPlayer.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+
+                const videoTitleElement = document.getElementById('live-video-title');
+                videoTitleElement.textContent = `Now Playing: ${title}`;
+
+                // Scroll to the live stream section
+                document.getElementById('live-stream-section').scrollIntoView({ behavior: 'smooth' });
+
+                // Use the showMessage box instead of alert()
+                showMessage('Video Switched', `Playing archived message: ${title}`);
+            }
+        });
+    </script>
+</head>
+<body class="bg-background-cream text-text-default antialiased">
+
+    <!-- Facebook Page Plugin SDK (Added for feed embed) -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v20.0"></script>
+
+    <!-- Mock Modal/Message Box (Replaces alert/confirm) --><div id="message-modal" class="hidden fixed inset-0 flex items-start justify-center pt-20 z-50 pointer-events-none">
+        <div class="bg-accent-green text-white p-4 rounded-xl shadow-2xl transition duration-300 ease-out transform translate-y-0" style="max-width: 90%; pointer-events: auto;">
+            <h4 id="modal-title" class="font-bold text-lg mb-1"></h4>
+            <p id="modal-message" class="text-sm"></p>
+        </div>
+    </div>
+
+    <!-- Header & Navigation --><header class="sticky top-0 z-50 bg-background-cream shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <a href="#home" class="flex items-center space-x-3">
+                <!-- LOGO 1: Using a color-matched placeholder as the uploaded file is not loading --><img src="https://placehold.co/48x48/4A3B2F/F9F7F1?text=GM" alt="Grace Mission Church Logo" class="h-12 w-auto rounded-lg">
+                <span class="text-2xl font-bold text-primary-dark tracking-tight hidden sm:inline">Grace Mission Church</span>
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-base font-medium text-primary-dark hover:text-accent-green transition duration-150">Home</a>
+                <a href="#live-stream-section" class="text-base font-medium text-primary-dark hover:text-accent-green transition duration-150">Live Stream</a>
+                <a href="#sermons-archive" class="text-base font-medium text-primary-dark hover:text-accent-green transition duration-150">Message Archive</a>
+                <a href="#facebook-feed" class="text-base font-medium text-primary-dark hover:text-accent-green transition duration-150">Facebook</a>
+                <a href="#contact" class="text-base font-medium text-primary-dark hover:text-accent-green transition duration-150">Contact</a>
+            </nav>
+            <button class="md:hidden p-2 rounded-md hover:bg-gray-100 transition duration-150">
+                <!-- Menu Icon (Inline SVG) --><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section --><section id="home" class="bg-primary-dark text-white py-20 md:py-32">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <!-- LOGO 2: Using a color-matched placeholder as the uploaded file is not loading --><img src="https://placehold.co/96x96/4A3B2F/F9F7F1?text=GM" alt="Grace Mission Church Logo" class="h-24 mx-auto mb-6 block sm:hidden rounded-lg">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+                Welcome to Grace Mission Church
+            </h1>
+            <p class="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+                Encouraging the **Message of the Hour** while preaching truth and reaching out to people.
+            </p>
+            <a href="#live-stream-section" class="inline-block bg-accent-green text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                Join Sunday Service at 10:30 AM
+            </a>
+        </div>
+    </section>
+
+    <!-- Live Stream Section --><section id="live-stream-section" class="py-16 md:py-24 bg-background-cream">
+        <div class="max-w-6xl mx-auto px-4">
+            
+            <!-- Main Title for the Section -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-primary-dark mb-4">Live Service</h2>
+                <p class="text-lg text-text-light">
+                    Join our weekly worship and message service, centered on the **Revealed Word of the Prophet**.
+                </p>
+            </div>
+
+            <!-- Side-by-Side Container (Video + Info) -->
+            <div class="flex flex-col lg:flex-row lg:space-x-12 items-center">
+                
+                <!-- LEFT: Video Player (Smaller max-w-xl) -->
+                <div class="w-full lg:w-1/2 mb-8 lg:mb-0">
+                    <div class="max-w-xl mx-auto"> <!-- Constrained video width to max-w-xl and centered -->
+                        <div class="video-container rounded-2xl shadow-2xl overflow-hidden bg-gray-900">
+                            <!--
+                                IMPORTANT: When not live, this should be set to the Video ID of the latest recorded service
+                                to fulfill the promise of showing recent content instead of 'Video Unavailable'.
+                                When you GO LIVE, change the 'src' attribute to: 
+                                'https://www.youtube.com/embed/live_stream?channel=UC_x5g_m-Jc0VbB6FuY3t1LA'
+                            -->
+                            <iframe
+                                id="live-stream-player"
+                                src="https://www.youtube.com/embed/qY0gR6P-z4w" 
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen
+                                title="Grace Mission Church Live Stream"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Text Summary/Watch Info -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left p-4">
+                    <h3 id="live-video-title" class="text-3xl font-bold text-primary-dark mb-4">
+                        The Word is a Seed
+                    </h3>
+                    <p class="text-lg text-text-default mb-6">
+                        If the service is not currently live, the most recent tape or message recording will be available for viewing in the player.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <p class="text-xl text-text-default font-semibold">
+                            <span class="font-bold text-accent-green">Time:</span> Every Sunday at 10:30 AM EST
+                        </p>
+                        <p class="text-xl text-text-default font-semibold">
+                            <span class="font-bold text-accent-green">Channel:</span> 
+                            <a href="https://www.youtube.com/@gracemissionchurch4850" target="_blank" class="text-accent-green hover:underline">@gracemissionchurch4850</a>
+                        </p>
+                    </div>
+                    
+                    <a href="https://www.youtube.com/@gracemissionchurch4850" target="_blank"
+                        class="inline-block mt-8 bg-primary-dark text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                        Go to YouTube Channel
+                    </a>
+                </div>
+            </div> <!-- End Side-by-Side Container -->
+        </div>
+    </section>
+
+    <!-- Sermon Archive Section --><section id="sermons-archive" class="py-16 md:py-24 bg-primary-light bg-opacity-5">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-primary-dark mb-4">Tape and Message Archive</h2>
+                <p class="text-lg text-text-light">Listen to the recorded **Voice of the Prophet** or review recent messages.</p>
+            </div>
+
+            <!-- Sermons Grid (Sample Messages from WMB's ministry) --><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Message Card 1: The Seventh Seal (Placeholder) --><div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden group">
+                    <div class="aspect-video relative overflow-hidden">
+                         <!-- Placeholder image for thumbnail --><img src="https://placehold.co/600x337/5A7D3C/ffffff?text=The+Seventh+Seal"
+                             alt="Message Thumbnail"
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x337/4A3B2F/ffffff?text=Placeholder+Image';"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <!-- Video ID: dQw4w9WgXcQ (Placeholder) --><button onclick="playSermon('The Seventh Seal', 'dQw4w9WgXcQ')"
+                                class="bg-accent-green text-white p-4 rounded-full shadow-lg transform hover:scale-110 transition duration-200 focus:outline-none focus:ring-4 focus:ring-accent-green focus:ring-opacity-50">
+                                <!-- Play Icon SVG --><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-dark mb-2">The Seventh Seal</h3>
+                        <p class="text-text-light text-sm mb-4">Prophet William M. Branham | March 24, 1963</p>
+                        <p class="text-text-default line-clamp-3">A deep dive into the revelation of the Seventh Seal, as delivered by the Prophet on March 24, 1963.</p>
+                    </div>
+                </div>
+
+                <!-- Message Card 2: The Word is a Seed (Placeholder) --><div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden group">
+                    <div class="aspect-video relative overflow-hidden">
+                         <!-- Placeholder image for thumbnail --><img src="https://placehold.co/600x337/4A3B2F/ffffff?text=The+Word+is+a+Seed"
+                             alt="Message Thumbnail"
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x337/5A7D3C/ffffff?text=Placeholder+Image';"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <!-- Video ID: qY0gR6P-z4w (Placeholder) --><button onclick="playSermon('The Word is a Seed', 'qY0gR6P-z4w')"
+                                class="bg-accent-green text-white p-4 rounded-full shadow-lg transform hover:scale-110 transition duration-200 focus:outline-none focus:ring-4 focus:ring-accent-green focus:ring-opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-dark mb-2">The Word is a Seed</h3>
+                        <p class="text-text-light text-sm mb-4">Prophet William M. Branham | May 18, 1965</p>
+                        <p class="text-text-default line-clamp-3">Exploring the understanding that the **Word is a Seed** and must be planted in the right ground for the true harvest.</p>
+                    </div>
+                </div>
+
+                <!-- Message Card 3: The True Easter Seal (Placeholder) --><div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden group">
+                    <div class="aspect-video relative overflow-hidden">
+                         <!-- Placeholder image for thumbnail --><img src="https://placehold.co/600x337/5A7D3C/ffffff?text=The+True+Easter+Seal"
+                             alt="Message Thumbnail"
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x337/4A3B2F/ffffff?text=Placeholder+Image';"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <!-- Video ID: oK2-5p-rTng (Placeholder) --><button onclick="playSermon('The True Easter Seal', 'oK2-5p-rTng')"
+                                class="bg-accent-green text-white p-4 rounded-full shadow-lg transform hover:scale-110 transition duration-200 focus:outline-none focus:ring-4 focus:ring-accent-green focus:ring-opacity-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-dark mb-2">The True Easter Seal</h3>
+                        <p class="text-text-light text-sm mb-4">Prophet William M. Branham | April 10, 1960</p>
+                        <p class="text-text-default line-clamp-3">An inspired message on the meaning of the True Easter Seal, delivered on April 10, 1960.</p>
+                    </div>
+                </div>
+
+            </div> <!-- End Sermons Grid --><div class="text-center mt-12">
+                <p class="text-text-default text-lg mb-4 font-semibold">Browse our full library of sermons and Message tapes:</p>
+                <!-- Links to the YouTube Playlists page -->
+                <a href="https://www.youtube.com/@gracemissionchurch4850/playlists" target="_blank"
+                    class="inline-block border border-primary-dark text-primary-dark font-semibold py-3 px-8 rounded-full hover:bg-primary-dark hover:text-white transition duration-300">
+                    View All Messages & Playlists
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facebook Feed Section (NEW) --><section id="facebook-feed" class="py-16 md:py-24 bg-background-cream">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-primary-dark mb-4">Latest from Facebook</h2>
+                <p class="text-lg text-text-light">Follow our updates, announcements, and photos on our Facebook page.</p>
+            </div>
+
+            <!-- Facebook Page Plugin Embed -->
+            <div class="flex justify-center">
+                <div class="facebook-embed-container shadow-2xl rounded-xl overflow-hidden bg-white">
+                    <div class="fb-page"
+                        data-href="https://www.facebook.com/61579267752560"
+                        data-tabs="timeline"
+                        data-width="500"
+                        data-height="600"
+                        data-small-header="false"
+                        data-adapt-container-width="true"
+                        data-hide-cover="false"
+                        data-show-facepile="false">
+                        <blockquote cite="https://www.facebook.com/61579267752560" class="fb-xfbml-parse-ignore">
+                            <a href="https://www.facebook.com/61579267752560">Grace Mission Church</a>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Socials Section --><section id="socials" class="bg-primary-light py-10">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold text-white mb-4">Connect with Us</h2>
+            <div class="flex justify-center space-x-6">
+                
+                <!-- Facebook Icon -->
+                <a href="https://www.facebook.com/profile.php?id=61579267752560" target="_blank"
+                    class="text-white hover:text-accent-green transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm3 8h-1.35c-.538 0-.65.221-.65.778v1.222h2l-.324 2.392h-1.676v7.211h-2v-7.211h-2v-2.392h2v-1.5c0-1.366.78-2.35 2.132-2.35h1.868v3z"/>
+                    </svg>
+                </a>
+                
+                <!-- YouTube Icon -->
+                <a href="https://www.youtube.com/@gracemissionchurch4850" target="_blank"
+                    class="text-white hover:text-accent-green transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21.5 6.2a2.3 2.3 0 0 0-1.63-1.63C18.4 4 12 4 12 4s-6.4 0-7.87.57A2.3 2.3 0 0 0 2.5 6.2C2 7.6 2 12 2 12s0 4.4.5 5.8a2.3 2.3 0 0 0 1.63 1.63C5.6 20 12 20 12 20s6.4 0 7.87-.57A2.3 2.3 0 0 0 21.5 17.8c.5-1.4.5-5.8.5-5.8s0-4.4-.5-5.8zM10 15V9l5.5 3z"/>
+                    </svg>
+                </a>
+                <!-- Link to the original website for more info -->
+                <a href="https://gracemissionchurch.org" target="_blank"
+                    class="text-white hover:text-accent-green transition duration-300"
+                    title="Original Website">
+                    <!-- Globe Icon (for website) --><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 17l-5-5 1.5-1.5 3.5 3.5 7.5-7.5 1.5 1.5-9 9z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section --><section id="contact" class="bg-accent-green py-16">
+        <div class="max-w-4xl mx-auto px-4 text-center text-white">
+            
+            <h2 class="text-3xl font-bold mb-4">Prayer Request</h2>
+            <!-- KJV Bible Verse on Prayer (James 5:16) -->
+            <div class="text-lg mb-8 opacity-90 italic">
+                <p>"The effectual fervent prayer of a righteous man availeth much."</p>
+                <p class="text-sm mt-1 font-semibold">-- James 5:16 (KJV)</p>
+            </div>
+            
+            <!-- Prayer Request Form -->
+            <form action="#" method="POST" class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl mb-12 text-left">
+                <!-- IMPORTANT: To make this form functional, replace the '#' in the 'action' attribute 
+                     with an endpoint URL from a service like Formspree (recommended) or FormSubmit. -->
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Name Field -->
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-text-default mb-1">Full Name (Optional)</label>
+                        <input type="text" id="name" name="name"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-green focus:border-accent-green text-text-default"
+                            placeholder="Optional: Enter your name">
+                    </div>
+                    <!-- Email Field -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-text-default mb-1">Email Address (Optional)</label>
+                        <input type="email" id="email" name="email"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-green focus:border-accent-green text-text-default"
+                            placeholder="Optional: Enter your email">
+                    </div>
+                </div>
+
+                <!-- Message Field -->
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-text-default mb-1">Your Prayer Request (Required)</label>
+                    <textarea id="message" name="message" rows="5" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-green focus:border-accent-green text-text-default resize-none"
+                        placeholder="Share your prayer request here."></textarea>
+                </div>
+
+                <!-- Submit Button (Centered) -->
+                <div class="text-center">
+                    <button type="submit"
+                        class="bg-accent-green text-white font-semibold py-3 px-12 rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-105 w-full md:w-auto">
+                        Submit Prayer Request
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Location and Times (White text against green background) -->
+            <h3 class="text-2xl font-bold mb-6 text-background-cream">Church Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <div>
+                    <h4 class="font-semibold text-background-cream mb-2">Location</h4>
+                    <p>622 West Main St</p>
+                    <p>Campbellsville, KY. 42718</p>
+                    <p class="mt-2 text-sm italic opacity-80">We do not receive US mail at this address.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-background-cream mb-2">Service Times</h4>
+                    <p>Sunday Worship: **10:30 AM EST**</p>
+                    <p>Wednesday Bible Study: 7:00 PM (Online)</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-background-cream mb-2">Primary Contact</h4>
+                    <p>Email: <a href="mailto:larryeharrah@gmail.com" class="underline hover:text-background-cream transition duration-150">larryeharrah@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer --><footer class="bg-primary-dark text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm text-primary-light">
+            &copy; 2025 Grace Mission Church. All Rights Reserved.
+        </div>
+    </footer>
+</body>
+</html>
